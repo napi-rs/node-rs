@@ -20,7 +20,7 @@ global_alloc = { path = "./crates/alloc" }
 indexmap = { version = "2", features = ["serde"] }
 jieba-rs = { version = "0.11", default-features = false, features = ["tfidf", "textrank"] }
 jsonwebtoken = { version = "11", features = ["rust_crypto"] }
-mimalloc-safe = "0.1"
+mimalloc-safe = "0.2"
 napi = { version = "3", default-features = false, features = ["napi3"] }
 napi-build = "2"
 napi-derive = { version = "3", default-features = false, features = ["type-def"] }
