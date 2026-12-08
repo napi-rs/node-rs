@@ -2475,6 +2475,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tybys/wasm-util@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "@tybys/wasm-util@npm:0.11.0"
+  checksum: 10c0/58e0a01d25f2cc2a0c775b355c862676cec8a2a1c57afbdfcd388d796a8012a4abebaf7701a26b41c8f16ab368bb3bb06904cd000e51b36de85569f63f415c10
+  languageName: node
+  linkType: hard
+
 "@types/bcrypt@npm:^6.0.0":
   version: 6.0.0
   resolution: "@types/bcrypt@npm:6.0.0"
@@ -5528,7 +5535,7 @@ __metadata:
     "@emnapi/runtime": "npm:^2.0.0-alpha.4"
     "@napi-rs/cli": "npm:^3.10.8"
     "@napi-rs/wasm-runtime": "npm:^1.2.3"
-    "@tybys/wasm-util": "npm:^0.10.3"
+    "@tybys/wasm-util": "npm:^0.11.0"
     "@types/node": "npm:^26.2.0"
     ava: "npm:^8.0.1"
     cross-env: "npm:^10.1.0"
