@@ -67,8 +67,8 @@ impl From<&Validation> for jsonwebtoken::Validation {
     if let Some(required_spec_claims) = &value.required_spec_claims {
       validation.set_required_spec_claims(required_spec_claims);
     }
-    if let Some(leeway) = value.leeway.clone().and_then(|l| l.as_u64()) {
-      validation.leeway = leeway;
+    if let Some(leeway) = value.leeway.as_ref().and_then(|l| l.as_f64()) {
+      validation.leeway = leeway as u64;
     }
     if let Some(validate_exp) = value.validate_exp {
       validation.validate_exp = validate_exp;
