@@ -102,6 +102,22 @@ mod xxh3_js {
   use napi::bindgen_prelude::*;
   use xxhash_rust::xxh3;
 
+  const SECRET_SIZE_MIN: usize = 136;
+  const SECRET_SIZE: usize = 192;
+
+  fn check_secret(secret: &[u8]) -> Result<()> {
+    if secret.len() < SECRET_SIZE_MIN {
+      return Err(Error::new(
+        Status::InvalidArg,
+        format!(
+          "secret must be at least {SECRET_SIZE_MIN} bytes, got {}",
+          secret.len()
+        ),
+      ));
+    }
+    Ok(())
+  }
+
   #[napi]
   #[inline]
   pub fn xxh64(input: Either<&[u8], String>, seed: Option<BigInt>) -> u64 {
@@ -113,8 +129,9 @@ mod xxh3_js {
 
   #[napi]
   #[inline]
-  pub fn xxh64_with_secret(input: Either<String, &[u8]>, secret: &[u8]) -> u64 {
-    xxh3::xxh3_64_with_secret(input.as_ref(), secret)
+  pub fn xxh64_with_secret(input: Either<String, &[u8]>, secret: &[u8]) -> Result<u64> {
+    check_secret(secret)?;
+    Ok(xxh3::xxh3_64_with_secret(input.as_ref(), secret))
   }
 
   #[napi]
@@ -128,8 +145,9 @@ mod xxh3_js {
 
   #[napi]
   #[inline]
-  pub fn xxh128_with_secret(input: Either<String, &[u8]>, secret: &[u8]) -> u128 {
-    xxh3::xxh3_128_with_secret(input.as_ref(), secret)
+  pub fn xxh128_with_secret(input: Either<String, &[u8]>, secret: &[u8]) -> Result<u128> {
+    check_secret(secret)?;
+    Ok(xxh3::xxh3_128_with_secret(input.as_ref(), secret))
   }
 
   #[napi]
@@ -147,12 +165,19 @@ mod xxh3_js {
     }
 
     #[napi(factory)]
-    pub fn with_secret(secret: &[u8]) -> Self {
-      let mut sec = [0u8; 192];
-      sec.copy_from_slice(secret.as_ref());
-      Self {
+    pub fn with_secret(secret: &[u8]) -> Result<Self> {
+      let sec: [u8; SECRET_SIZE] = secret.try_into().map_err(|_| {
+        Error::new(
+          Status::InvalidArg,
+          format!(
+            "secret must be exactly {SECRET_SIZE} bytes, got {}",
+            secret.len()
+          ),
+        )
+      })?;
+      Ok(Self {
         inner: xxh3::Xxh3::with_secret(sec),
-      }
+      })
     }
 
     #[napi]
