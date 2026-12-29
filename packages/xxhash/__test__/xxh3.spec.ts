@@ -56,3 +56,16 @@ test('Xxh3 withSecret', (t) => {
   instance.reset()
   t.is(instance.update('hello world').digest(), BigInt('8365614992180151249'))
 })
+
+test('xxh64WithSecret rejects a secret shorter than 136 bytes', (t) => {
+  t.throws(() => xxh3.xxh64WithSecret('hello world', Buffer.alloc(135)), { code: 'InvalidArg' })
+})
+
+test('xxh128WithSecret rejects a secret shorter than 136 bytes', (t) => {
+  t.throws(() => xxh3.xxh128WithSecret('hello world', Buffer.alloc(135)), { code: 'InvalidArg' })
+})
+
+test('Xxh3 withSecret rejects a secret that is not 192 bytes', (t) => {
+  t.throws(() => xxh3.Xxh3.withSecret(Buffer.alloc(100)), { code: 'InvalidArg' })
+  t.throws(() => xxh3.Xxh3.withSecret(Buffer.alloc(200)), { code: 'InvalidArg' })
+})
