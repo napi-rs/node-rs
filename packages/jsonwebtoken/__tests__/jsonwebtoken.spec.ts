@@ -132,3 +132,12 @@ test('should allow to use a buffer as sign/verify key', async (t) => {
 
   t.like(decodedToken, claims)
 })
+
+test('verify should honour a fractional leeway instead of the default', async (t) => {
+  const claims = { exp: getUtcTimestamp() - 30 }
+  const secretKey = 'secret'
+  const token = await sign(claims, secretKey)
+
+  t.throws(() => verifySync(token, secretKey, { leeway: 0.5 }))
+  await t.throwsAsync(() => verify(token, secretKey, { leeway: 1.5 }))
+})
